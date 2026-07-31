@@ -1,0 +1,32 @@
+[profile.default]
+src = "src"
+# Keep >= 0.8.34: earlier versions have a via-ir storage/transient-storage codegen bug
+solc = "0.8.36"
+out = "out"
+libs = ["lib"]
+ast = true
+build_info = true
+extra_output = ["storageLayout"]
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+# Vendored dependencies are not ours to fix; warnings from src/, script/, test/ still surface
+ignored_warnings_from = ["lib"]
+# openzeppelin-foundry-upgrades' safe Upgrades.* / UnsafeUpgrades.* validation shells
+# out to the upgrades-core binary via ffi; leaving this off breaks that submodule's
+# entire reason for being in this template.
+ffi = true
+fs_permissions = [
+  { access = "read", path = "./out" },
+  { access = "read-write", path = "./deployments" },
+]
+
+[lint]
+# Deliberate naming kept for ABI stability and convention: uppercase config storage vars
+# (former immutables), OZ-style __Contract_init functions, and USDT/BPS acronym suffixes.
+exclude_lints = ["mixed-case-variable", "mixed-case-function", "pascal-case-struct"]
+
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
